@@ -1,4 +1,3 @@
-
 import numpy as np
 
 class KNNeighbors:
@@ -8,14 +7,17 @@ class KNNeighbors:
         self.k = k
         self.X_train = None
         self.y_train = None
-    
+
+    # Fitting the model with training data
     def fit (self, X: np.ndarray, y: np.ndarray):
         self.X_train = X
         self.y_train = y
-        
+
+    # euclidean distance calculation   
     def _euclidean_distance(self, a: np.ndarray, b: np.ndarray) -> float:
         return np.sqrt(np.sum((a - b) ** 2))
     
+    # Predicting the class labels for the input data
     def predict(self, X: np.ndarray) -> np.ndarray:
         if self.X_train is None or self.y_train is None:
             raise ValueError("Model has not been fitted yet.")
@@ -23,6 +25,7 @@ class KNNeighbors:
             self._predict_single(x) for x in X
         ]
         return np.array(predictions)
+    
     def _predict_single(self, x: np.ndarray) -> int:
         distances = [self._euclidean_distance(x, x_train) for x_train in self.X_train]
         k_indices = np.argsort(distances)[:self.k]
